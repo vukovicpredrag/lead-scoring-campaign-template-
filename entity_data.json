@@ -1,0 +1,344 @@
+[
+    {
+        "campaign": [
+            {
+                "id": 1,
+                "name": "Lead Scoring Campaign",
+                "description": "<p>Splits contacts by lead score: engaged contacts get bonus points, cold contacts get a nurture email.</p>",
+                "is_published": false,
+                "canvas_settings": {
+                    "nodes": [
+                        {
+                            "id": 1,
+                            "positionX": "300",
+                            "positionY": "180"
+                        },
+                        {
+                            "id": 2,
+                            "positionX": "150",
+                            "positionY": "340"
+                        },
+                        {
+                            "id": 3,
+                            "positionX": "450",
+                            "positionY": "340"
+                        },
+                        {
+                            "id": "lists",
+                            "positionX": "300",
+                            "positionY": "39"
+                        }
+                    ],
+                    "connections": [
+                        {
+                            "sourceId": "lists",
+                            "targetId": 1,
+                            "anchors": {
+                                "source": "leadsource",
+                                "target": "top"
+                            }
+                        },
+                        {
+                            "sourceId": 1,
+                            "targetId": 2,
+                            "anchors": {
+                                "source": "yes",
+                                "target": "top"
+                            }
+                        },
+                        {
+                            "sourceId": 1,
+                            "targetId": 3,
+                            "anchors": {
+                                "source": "no",
+                                "target": "top"
+                            }
+                        }
+                    ]
+                },
+                "uuid": "221b5e97-0015-4a23-a118-dd009f19f7ed"
+            }
+        ],
+        "campaign_event": [
+            {
+                "id": 1,
+                "campaign_id": 1,
+                "name": "Has more than 50 points",
+                "description": "",
+                "type": "lead.points",
+                "event_type": "condition",
+                "event_order": 1,
+                "properties": {
+                    "id": 1,
+                    "name": "Has more than 50 points",
+                    "description": "",
+                    "type": "lead.points",
+                    "eventType": "condition",
+                    "order": 1,
+                    "properties": {
+                        "operator": "gt",
+                        "score": "50",
+                        "group": ""
+                    },
+                    "triggerDate": null,
+                    "triggerInterval": "1",
+                    "triggerIntervalUnit": "d",
+                    "triggerHour": "",
+                    "triggerRestrictedStartHour": "",
+                    "triggerRestrictedStopHour": "",
+                    "triggerRestrictedDaysOfWeek": [],
+                    "triggerWindow": "0",
+                    "triggerMode": "immediate",
+                    "decisionPath": null,
+                    "channel": "",
+                    "channelId": 0,
+                    "uuid": "f75a6532-9d00-40f3-87cb-cca9821aa504",
+                    "anchor": "leadsource",
+                    "anchorEventType": "source",
+                    "canvasSettings": {
+                        "droppedX": "300",
+                        "droppedY": "180"
+                    },
+                    "operator": "gt",
+                    "score": "50",
+                    "group": ""
+                },
+                "trigger_interval": 0,
+                "trigger_interval_unit": null,
+                "trigger_mode": "immediate",
+                "trigger_date": null,
+                "trigger_hour": null,
+                "triggerRestrictedStartHour": null,
+                "triggerRestrictedStopHour": null,
+                "triggerRestrictedDaysOfWeek": [],
+                "triggerWindow": null,
+                "decisionPath": "",
+                "channel": "",
+                "channel_id": 0,
+                "parent_id": null,
+                "uuid": "f75a6532-9d00-40f3-87cb-cca9821aa504"
+            },
+            {
+                "id": 2,
+                "campaign_id": 1,
+                "name": "Add 20 bonus points",
+                "description": "",
+                "type": "lead.changepoints",
+                "event_type": "action",
+                "event_order": 2,
+                "properties": {
+                    "id": 2,
+                    "name": "Add 20 bonus points",
+                    "description": "",
+                    "type": "lead.changepoints",
+                    "eventType": "action",
+                    "order": 2,
+                    "properties": {
+                        "points": "20",
+                        "group": ""
+                    },
+                    "triggerDate": null,
+                    "triggerInterval": "1",
+                    "triggerIntervalUnit": "d",
+                    "triggerHour": "",
+                    "triggerRestrictedStartHour": "",
+                    "triggerRestrictedStopHour": "",
+                    "triggerRestrictedDaysOfWeek": [],
+                    "triggerWindow": "0",
+                    "triggerMode": "immediate",
+                    "decisionPath": "yes",
+                    "channel": "",
+                    "channelId": 0,
+                    "uuid": "2a568616-3e23-4beb-8da8-13ef869e250f",
+                    "anchor": "yes",
+                    "anchorEventType": "condition",
+                    "canvasSettings": {
+                        "droppedX": "150",
+                        "droppedY": "340"
+                    },
+                    "points": "20",
+                    "group": ""
+                },
+                "trigger_interval": 0,
+                "trigger_interval_unit": null,
+                "trigger_mode": "immediate",
+                "trigger_date": null,
+                "trigger_hour": null,
+                "triggerRestrictedStartHour": null,
+                "triggerRestrictedStopHour": null,
+                "triggerRestrictedDaysOfWeek": [],
+                "triggerWindow": null,
+                "decisionPath": "yes",
+                "channel": "",
+                "channel_id": 0,
+                "parent_id": 1,
+                "uuid": "2a568616-3e23-4beb-8da8-13ef869e250f"
+            },
+            {
+                "id": 3,
+                "campaign_id": 1,
+                "name": "Send nurture email after 1 day",
+                "description": "",
+                "type": "email.send",
+                "event_type": "action",
+                "event_order": 2,
+                "properties": {
+                    "id": 3,
+                    "name": "Send nurture email after 1 day",
+                    "description": "",
+                    "type": "email.send",
+                    "eventType": "action",
+                    "order": 2,
+                    "properties": {
+                        "email": 1,
+                        "email_type": "marketing",
+                        "priority": "2",
+                        "attempts": "3"
+                    },
+                    "triggerDate": null,
+                    "triggerInterval": "1",
+                    "triggerIntervalUnit": "d",
+                    "triggerHour": "",
+                    "triggerRestrictedStartHour": "",
+                    "triggerRestrictedStopHour": "",
+                    "triggerRestrictedDaysOfWeek": [],
+                    "triggerWindow": "0",
+                    "triggerMode": "interval",
+                    "decisionPath": "no",
+                    "channel": "email",
+                    "channelId": 1,
+                    "uuid": "47e0d625-a2f1-4968-9f3e-9653fee6123e",
+                    "anchor": "no",
+                    "anchorEventType": "condition",
+                    "canvasSettings": {
+                        "droppedX": "450",
+                        "droppedY": "340"
+                    },
+                    "email": 1,
+                    "email_type": "marketing",
+                    "priority": "2",
+                    "attempts": "3"
+                },
+                "trigger_interval": 1,
+                "trigger_interval_unit": "d",
+                "trigger_mode": "interval",
+                "trigger_date": null,
+                "trigger_hour": null,
+                "triggerRestrictedStartHour": null,
+                "triggerRestrictedStopHour": null,
+                "triggerRestrictedDaysOfWeek": [],
+                "triggerWindow": null,
+                "decisionPath": "no",
+                "channel": "email",
+                "channel_id": 1,
+                "parent_id": 1,
+                "uuid": "47e0d625-a2f1-4968-9f3e-9653fee6123e"
+            }
+        ],
+        "email": [
+            {
+                "id": 1,
+                "translation_parent_id": null,
+                "variant_parent_id": null,
+                "unsubscribeform_id": null,
+                "preference_center_id": null,
+                "is_published": true,
+                "name": "Lead Nurture Email",
+                "description": null,
+                "subject": "Resources picked just for you",
+                "preheader_text": "Hand-picked content to help you move forward",
+                "from_name": null,
+                "use_owner_as_mailer": false,
+                "template": "blank",
+                "content": [],
+                "utm_tags": {
+                    "utmSource": "mautic",
+                    "utmMedium": "email",
+                    "utmCampaign": "lead-scoring",
+                    "utmContent": null
+                },
+                "plain_text": "We picked a few resources to help you get more value. Check them out!",
+                "custom_html": "<!doctype html>\n<html lang=\"en\" dir=\"auto\" xmlns=\"http://www.w3.org/1999/xhtml\" xmlns:v=\"urn:schemas-microsoft-com:vml\" xmlns:o=\"urn:schemas-microsoft-com:office:office\">\n<head><title></title><meta http-equiv=\"Content-Type\" content=\"text/html; charset=UTF-8\"><meta name=\"viewport\" content=\"width=device-width, initial-scale=1\"><style type=\"text/css\">#outlook a{padding:0;}body{margin:0;padding:0;-webkit-text-size-adjust:100%;-ms-text-size-adjust:100%;}table,td{border-collapse:collapse;mso-table-lspace:0pt;mso-table-rspace:0pt;}img{border:0;height:auto;line-height:100%;outline:none;text-decoration:none;-ms-interpolation-mode:bicubic;}p{display:block;margin:13px 0;}</style><!--[if mso]><noscript><xml><o:OfficeDocumentSettings><o:AllowPNG/><o:PixelsPerInch>96</o:PixelsPerInch></o:OfficeDocumentSettings></xml></noscript><![endif]--><link href=\"https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,700\" rel=\"stylesheet\" type=\"text/css\"><link href=\"https://fonts.googleapis.com/css?family=Ubuntu:300,400,500,700\" rel=\"stylesheet\" type=\"text/css\"><style type=\"text/css\">@media only screen and (min-width:480px){.mj-column-px-550{width:550px!important;max-width:550px;}}</style></head>\n<body style=\"word-spacing:normal;\"><div style=\"background:#f2f4f6;\" lang=\"en\" dir=\"auto\"><div style=\"background:#ffffff;background-color:#ffffff;margin:0px auto;max-width:600px;\"><table align=\"center\" border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"background:#ffffff;background-color:#ffffff;width:100%;\"><tbody><tr><td style=\"direction:ltr;font-size:0px;padding:20px 0;text-align:center;\"><div class=\"mj-column-px-550 mj-outlook-group-fix\" style=\"font-size:0px;text-align:left;direction:ltr;display:inline-block;vertical-align:top;width:100%;\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"vertical-align:top;\" width=\"100%\"><tbody><tr><td style=\"font-size:0px;word-break:break-word;\"><div style=\"height:20px;line-height:20px;\">&#8202;</div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:10px 25px;word-break:break-word;\"><div style=\"font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:26px;font-weight:700;line-height:1.2;text-align:left;color:#222222;\"><p style=\"margin:0;\">Hi {contactfield=firstname}, we picked these for you</p></div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:10px 25px;word-break:break-word;\"><div style=\"font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:#555555;\"><p style=\"margin:0;\">Based on your recent activity, here are a few resources to help you move forward:</p></div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:10px 25px;word-break:break-word;\"><div style=\"font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:#555555;\"><p style=\"margin:0;\">A beginner guide to marketing automation, a case study on doubling engagement, and your first-campaign checklist.</p></div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:10px 25px;word-break:break-word;\"><div style=\"font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:15px;line-height:1.6;text-align:left;color:#555555;\"><p style=\"margin:0;\">Take a look whenever you're ready.</p></div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:15px 25px;word-break:break-word;\"><table border=\"0\" cellpadding=\"0\" cellspacing=\"0\" role=\"presentation\" style=\"border-collapse:separate;line-height:100%;\"><tr><td align=\"center\" bgcolor=\"#e07b00\" role=\"presentation\" style=\"border-radius:4px;cursor:auto;background:#e07b00;\" valign=\"middle\"><a href=\"https://example.com/resources\" target=\"_blank\" style=\"display:inline-block;background:#e07b00;color:#ffffff;font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:15px;font-weight:700;line-height:120%;margin:0;text-decoration:none;text-transform:none;padding:14px 30px;border-radius:4px;\">Browse resources</a></td></tr></table></td></tr><tr><td style=\"font-size:0px;word-break:break-word;\"><div style=\"height:20px;line-height:20px;\">&#8202;</div></td></tr><tr><td align=\"left\" style=\"font-size:0px;padding:10px 25px;word-break:break-word;\"><div style=\"font-family:Ubuntu, Helvetica, Arial, sans-serif;font-size:11px;line-height:1.4;text-align:left;color:#9b9b9b;\"><p style=\"margin:0;\">{unsubscribe_text} | {webview_text}</p></div></td></tr><tr><td style=\"font-size:0px;word-break:break-word;\"><div style=\"height:20px;line-height:20px;\">&#8202;</div></td></tr></tbody></table></div></td></tr></tbody></table></div></div></body></html>",
+                "email_type": "template",
+                "publish_up": null,
+                "publish_down": null,
+                "revision": 1,
+                "lang": "en",
+                "variant_settings": [],
+                "variant_start_date": null,
+                "dynamic_content": [
+                    {
+                        "tokenName": "Dynamic Content 1",
+                        "content": "Default Dynamic Content",
+                        "filters": [
+                            {
+                                "content": null,
+                                "filters": []
+                            }
+                        ]
+                    }
+                ],
+                "headers": [],
+                "public_preview": false,
+                "uuid": "03f17b08-9cae-4919-a90a-1c50906249df"
+            }
+        ],
+        "page": [],
+        "asset": [],
+        "lists": [
+            {
+                "id": 1,
+                "name": "Scored Leads",
+                "is_published": true,
+                "description": "All contacts that have accumulated at least one point",
+                "alias": "scored-leads",
+                "public_name": "Scored Leads",
+                "filters": [
+                    {
+                        "glue": "and",
+                        "object": "lead",
+                        "field": "points",
+                        "type": "number",
+                        "operator": "gte",
+                        "filter": 1,
+                        "display": null
+                    }
+                ],
+                "is_global": true,
+                "is_preference_center": false,
+                "uuid": "d0044c29-6f1b-4b7b-86cc-00fb1a9b77eb"
+            }
+        ],
+        "forms": [],
+        "form_field": [],
+        "lead_field": [],
+        "form_action": [],
+        "dependencies": [
+            {
+                "campaign_event": [
+                    {
+                        "campaign": 1,
+                        "campaign_event": 1
+                    },
+                    {
+                        "campaign": 1,
+                        "campaign_event": 2
+                    },
+                    {
+                        "campaign": 1,
+                        "campaign_event": 3,
+                        "email": 1
+                    }
+                ],
+                "lists": [
+                    {
+                        "campaign": 1,
+                        "lists": 1
+                    }
+                ],
+                "forms": [],
+                "form_action": []
+            }
+        ]
+    }
+]

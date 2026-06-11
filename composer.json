@@ -1,0 +1,21 @@
+{
+    "name": "vukovicpredrag/lead-scoring-campaign-template",
+    "description": "Lead scoring triage campaign: rewards engaged shoppers with bonus points and nurtures cold leads",
+    "type": "mautic-resource",
+    "license": "GPL-3.0-or-later",
+    "keywords": ["scoring", "points", "segmentation", "vip"],
+    "authors": [
+        {
+            "name": "Predrag Vukovic"
+        }
+    ],
+    "require": {
+        "mautic/core-lib": "^5.0 || ^6.0 || ^7.0"
+    },
+    "extra": {
+        "display_name": "VIP Customer Scoring",
+        "detailed_description": "A condition-based triage campaign for online stores. Contacts in the Scored Leads segment are checked against a 50-point threshold: engaged contacts receive 20 bonus points to mark them as VIP, while colder leads get a nurture email with hand-picked resources one day later. Demonstrates condition events, point actions and decision paths.",
+        "expected_outcomes": "Separate hot leads from cold ones automatically and re-activate low-scoring contacts with nurture content.",
+        "industry": ["E-commerce"]
+    }
+}
